@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำนวณการใช้งานถัง SCBA</title>
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(180deg, #f5f8fa 0%, #e3f2fd 100%);
+      margin: 0;
+      padding: 10px;
+      color: #333;
+    }
+    .container {
+      max-width: 480px;
+      background: white;
+      margin: auto;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #0066cc;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: #e9f7ef;
+      color: #1b5e20;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>เครื่องคำนวณ SCBA<br>เพื่อการฝึกอบรม</h2>
+    <label>ชื่อ - สกุล</label>
+    <input type="text" id="name" placeholder="กรอกชื่อผู้ทดสอบ" />
+
+    <label>ขนาดถัง (ลิตร)</label>
+    <input type="number" id="tankSize" placeholder="เช่น 6" />
+
+    <label>เวลาในการทดสอบ (นาที)</label>
+    <input type="number" id="testTime" placeholder="เช่น 10" />
+
+    <label>แรงดันเริ่มต้น (Bar)</label>
+    <input type="number" id="startPressure" placeholder="เช่น 250" />
+
+    <label>แรงดันสิ้นสุด (Bar)</label>
+    <input type="number" id="endPressure" placeholder="เช่น 190" />
+
+    <button onclick="calculate()">คำนวณผลลัพธ์</button>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const tankSize = parseFloat(document.getElementById('tankSize').value);
+      const testTime = parseFloat(document.getElementById('testTime').value);
+      const startPressure = parseFloat(document.getElementById('startPressure').value);
+      const endPressure = parseFloat(document.getElementById('endPressure').value);
+
+      if (isNaN(tankSize) || isNaN(testTime) || isNaN(startPressure) || isNaN(endPressure)) {
+        alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+        return;
+      }
+
+      const airUsed = tankSize * (startPressure - endPressure); // ปริมาณอากาศที่ใช้ (ลิตร)
+      const breathingRate = airUsed / testTime; // ลิตร/นาที
+
+      const fullPressure = 300; // ความดันเต็มของถัง
+      const usableTimeAt300 = (tankSize * fullPressure) / breathingRate; // นาที
+
+      const resultText = `
+        💨 อัตราการหายใจเฉลี่ย: ${breathingRate.toFixed(1)} ลิตร/นาที<br>
+        ⏱ สามารถใช้งานได้สูงสุด (300 Bar): ${usableTimeAt300.toFixed(1)} นาที
+      `;
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = resultText;
+      resultDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
